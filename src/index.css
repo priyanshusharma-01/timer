@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-mono-timer: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  --color-purple-950: #1a0533;
+  --color-purple-900: #2d0a4e;
+  --color-purple-800: #4a1172;
+  --color-purple-700: #6b21a8;
+  --color-purple-600: #7c3aed;
+  --color-purple-500: #8b5cf6;
+  --color-purple-400: #a78bfa;
+  --color-purple-300: #c4b5fd;
+  --color-dark-950: #09090b;
+  --color-dark-900: #0f0f14;
+  --color-dark-800: #18181f;
+  --color-dark-700: #1e1e2a;
+  --color-dark-600: #2a2a3a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-outfit);
+  background: var(--color-dark-950);
+  color: white;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Timer digit styling — monospace so numbers don't shift */
+.timer-digits {
+  font-family: var(--font-mono-timer);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* Custom glow animation */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+}
+
+@keyframes timer-warning {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.2); }
+  50% { background-color: rgba(239, 68, 68, 0.4); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-timer-warning {
+  animation: timer-warning 0.5s ease-in-out infinite;
+}
+
